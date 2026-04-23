@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>China and the World: Reform, Revolution, and Republican Crisis</title>
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="stylesheet" href="./styles.css?v=english-20260423-1916" />
+  </head>
+  <body>
+    <div id="chapterOverlay" class="chapter-overlay hidden" aria-hidden="true">
+      <div class="chapter-backdrop"></div>
+      <section id="chapterBanner" class="chapter-banner hidden" aria-live="polite">
+        <p id="chapterBannerEyebrow" class="chapter-banner-eyebrow"></p>
+        <h2 id="chapterBannerTitle"></h2>
+        <p id="chapterBannerSubtitle" class="chapter-banner-subtitle"></p>
+      </section>
+      <section id="storyDialog" class="story-dialog hidden" aria-modal="true" role="dialog" aria-labelledby="storyDialogTitle">
+        <p id="storyDialogEyebrow" class="story-dialog-eyebrow"></p>
+        <h2 id="storyDialogTitle"></h2>
+        <p id="storyDialogStage" class="story-dialog-stage"></p>
+        <div class="story-dialog-card">
+          <p id="storyDialogSpeaker" class="story-dialog-speaker"></p>
+          <p id="storyDialogBody" class="story-dialog-body"></p>
+        </div>
+        <ul id="storyDialogTaskList" class="story-dialog-task-list hidden"></ul>
+        <p id="storyDialogImpact" class="story-dialog-impact hidden"></p>
+        <p id="storyDialogObjective" class="story-dialog-objective"></p>
+        <div class="story-dialog-actions">
+          <button id="storyDialogNextBtn" type="button">Next</button>
+          <button id="storyDialogCloseBtn" type="button">Close</button>
+        </div>
+      </section>
+    </div>
+
+    <main class="app">
+      <header class="header panel">
+        <p class="sub">EASC 160 - Spring 2026 | Game Design Episode</p>
+        <h1>China and the World: Reform, Revolution, and Republican Crisis, 1881-1916</h1>
+        <p id="monthDay" class="sub"></p>
+        <p class="sub">
+          <a href="./calendar.html">Open Historical Timeline</a>
+          ·
+          <a href="./sources.html">Open Works Cited</a>
+        </p>
+      </header>
+
+      <details class="panel collapsible-panel">
+        <summary class="collapsible-summary">Historical Voices</summary>
+        <div class="collapsible-body">
+          <p class="sub">
+            Real late Qing and early Republican figures now appear as rotating voices in chapter briefings and historical dispatches. Their
+            competing priorities shape the story the player experiences.
+          </p>
+          <div id="councilRoster" class="council-roster"></div>
+        </div>
+      </details>
+
+      <section class="panel status-panel">
+        <div><strong>Campaign Status: </strong><span id="status"></span></div>
+        <div id="result" class="result"></div>
+        <div id="error" class="error" aria-live="polite"></div>
+      </section>
+
+      <section class="panel resources">
+        <div>Silver: <strong id="silver"></strong></div>
+        <div>Grain: <strong id="grain"></strong></div>
+        <div>Population: <strong id="population"></strong></div>
+        <div>Steel: <strong id="steel"></strong></div>
+        <div>Arms: <strong id="arms"></strong></div>
+        <div>Morale: <strong id="morale"></strong></div>
+        <div>Diplomatic Threat: <strong id="diplomacy"></strong></div>
+        <div>Weapons Modernization: <strong id="weaponTech"></strong></div>
+        <div>Total Garrison: <strong id="totalGarrison"></strong></div>
+        <div>Action Points (AP): <strong id="ap"></strong></div>
+        <div>Yearly March Points: <strong id="march"></strong></div>
+      </section>
+
+      <section class="panel">
+        <h2>China Map (1881-1916)</h2>
+        <div class="map-layout">
+          <div class="map-wrap" id="mapWrap">
+            <img
+              id="mapBaseImage"
+              class="map-bg-image"
+              src="./qing-map-1820-clean.svg?v=english-20260423-1916"
+              alt="Simplified map of late Qing and Republican China"
+            />
+            <svg id="qingMap" viewBox="0 0 910 675" role="img" aria-label="Simplified map of late Qing and Republican China">
+              <g id="provinceLayer"></g>
+
+              <g class="map-region" data-region-map="jingshi">
+                <path d="M740,318 L764,306 L788,318 L788,342 L764,354 L740,342 Z" />
+                <text x="764" y="332">Beijing</text>
+              </g>
+
+              <g class="map-region" data-region-map="national">
+                <path d="M470,350 L506,332 L542,350 L542,386 L506,404 L470,386 Z" />
+                <text x="506" y="364">National Reserve</text>
+              </g>
+
+              <g class="map-region" data-region-map="guangzhou">
+                <path d="M642,594 L666,582 L690,594 L690,618 L666,630 L642,618 Z" />
+                <text x="666" y="608">Guangzhou</text>
+              </g>
+
+              <g class="map-region" data-region-map="humen">
+                <path d="M665,574 L689,562 L713,574 L713,598 L689,610 L665,598 Z" />
+                <text x="689" y="588">Fuzhou</text>
+              </g>
+
+              <g class="map-region" data-region-map="xiamen">
+                <path d="M719,526 L743,514 L767,526 L767,550 L743,562 L719,550 Z" />
+                <text x="743" y="540">Xiamen</text>
+              </g>
+
+              <g class="map-region" data-region-map="ningbo">
+                <path d="M773,462 L797,450 L821,462 L821,486 L797,498 L773,486 Z" />
+                <text x="797" y="476">Ningbo</text>
+              </g>
+
+              <g class="map-region" data-region-map="shanghai">
+                <path d="M788,416 L812,404 L836,416 L836,440 L812,452 L788,440 Z" />
+                <text x="812" y="430">Shanghai</text>
+              </g>
+
+              <g class="map-region" data-region-map="nanjing">
+                <path d="M750,400 L774,388 L798,400 L798,424 L774,436 L750,424 Z" />
+                <text x="774" y="414">Tianjin</text>
+              </g>
+
+              <g id="mapFx"></g>
+              <g id="eventAlertLayer"></g>
+            </svg>
+            <div id="mapRegionOps" class="map-region-ops hidden" aria-live="polite"></div>
+          </div>
+
+          <aside class="region-dialog panel" id="regionDialog">
+            <h3 id="regionDialogTitle">Regional Information</h3>
+            <p id="regionDialogSummary" class="sub">Click a region on the map to view details.</p>
+            <ul id="regionDialogFacilities" class="facility-list"></ul>
+          </aside>
+        </div>
+        <div class="map-legend">
+          <span><i class="dot province"></i>Province / Administrative Region</span>
+          <span><i class="dot region"></i>Playable Region</span>
+          <span><i class="icon-tag">Facilities: Battery / Shipyard / Granary / Military Academy / Merchant Guild / Armory / Iron Foundry</i></span>
+        </div>
+      </section>
+
+      <section class="panel actions">
+        <h2>This Year's Actions</h2>
+        <div class="form-row">
+          <label for="regionSelect">Region</label>
+          <select id="regionSelect"></select>
+        </div>
+        <div class="form-row">
+          <label for="targetSelect">Transfer Target</label>
+          <select id="targetSelect"></select>
+        </div>
+        <div class="form-row">
+          <label for="moveAmount">Units to Transfer</label>
+          <input id="moveAmount" type="number" min="1" max="6" value="2" />
+        </div>
+        <div class="form-row">
+          <label for="facilityTypeSelect">Facility Type</label>
+          <select id="facilityTypeSelect"></select>
+        </div>
+
+        <div class="button-grid">
+          <button type="button" data-action="recruit">Recruit Garrison (2 AP)</button>
+          <button type="button" data-action="patrol">Coastal Patrol (1 AP)</button>
+          <button type="button" data-action="crackdown">Anti-Smuggling Enforcement (2 AP)</button>
+          <button type="button" data-action="negotiate">Merchant Negotiation (2 AP)</button>
+          <button type="button" data-action="research">Military Modernization (3 AP)</button>
+          <button type="button" data-action="logistics">Supply Transport (2 AP)</button>
+          <button type="button" data-action="move">Transfer Troops (1 AP + 1 March)</button>
+          <button type="button" data-action="upgradeRegion">Upgrade Region (3 AP)</button>
+          <button type="button" data-action="buildFacility">Build Facility (2 AP)</button>
+          <button type="button" data-action="upgradeFacility">Upgrade Facility (2 AP)</button>
+        </div>
+
+        <div class="controls">
+          <button id="endDayBtn" type="button">End Year (Costs 1 March)</button>
+          <button id="restartBtn" type="button">Restart</button>
+        </div>
+        <p id="actionFeedback" class="action-feedback" aria-live="polite">Awaiting action...</p>
+      </section>
+
+      <section class="panel" id="eventPanel">
+        <h2>Event Report</h2>
+        <p id="eventTitle" class="event-title">No Event This Year</p>
+        <p id="eventBody" class="sub">Ending the year may trigger random or historical events.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Regional Dashboard</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>Status</th>
+              <th>Level</th>
+              <th>Garrison</th>
+              <th>Facilities</th>
+              <th>Threat</th>
+            </tr>
+          </thead>
+          <tbody id="regions"></tbody>
+        </table>
+      </section>
+
+      <section class="panel">
+        <h2>Campaign Reports (Last 10)</h2>
+        <ul id="logs" class="logs"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="./main.js?v=english-20260423-1916"></script>
+  </body>
+</html>

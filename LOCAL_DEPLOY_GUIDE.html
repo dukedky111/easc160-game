@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>EASC160 本地部署说明</title>
+  <style>
+    body { font-family: 'Times New Roman', 'Songti SC', serif; font-size: 12pt; line-height: 2; margin: 1in; }
+    h1, h2, h3 { margin-top: 18pt; margin-bottom: 8pt; }
+    p { margin: 0 0 8pt 0; }
+    ul, ol { margin-top: 0; margin-bottom: 8pt; }
+    li { margin-bottom: 4pt; }
+    code, pre { font-family: 'Courier New', monospace; font-size: 10.5pt; }
+    pre { border: 1px solid #999; padding: 10pt; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>EASC160 游戏项目本地部署说明</h1>
+
+  <p>本文档用于指导其他用户如何下载本项目文件，并在自己的电脑上成功运行游戏。项目为纯前端静态网页，推荐通过本地 HTTP 服务启动，而不要直接双击 <code>index.html</code> 打开。</p>
+
+  <h2>一、你会得到什么</h2>
+  <p>成功部署后，用户可以在浏览器中打开以下页面：</p>
+  <ul>
+    <li>主游戏页面：<code>http://localhost:5173/</code></li>
+    <li>历史时间线：<code>http://localhost:5173/calendar.html</code></li>
+    <li>参考文献页面：<code>http://localhost:5173/sources.html</code></li>
+  </ul>
+
+  <h2>二、准备条件</h2>
+  <p>请先确认你的电脑具备以下条件：</p>
+  <ul>
+    <li>一台可以正常联网的电脑（Windows 或 macOS 都可以）</li>
+    <li>一个浏览器，例如 Chrome、Edge 或 Safari</li>
+    <li>已安装 Python 3（推荐）</li>
+  </ul>
+
+  <p>如果没有安装 Python 3，请先到以下官网下载安装：</p>
+  <p><code>https://www.python.org/downloads/</code></p>
+
+  <h2>三、下载项目文件</h2>
+  <ol>
+    <li>打开项目的 GitHub 仓库页面。</li>
+    <li>点击绿色的 <strong>Code</strong> 按钮。</li>
+    <li>点击 <strong>Download ZIP</strong>。</li>
+    <li>下载完成后，将 ZIP 压缩包解压到一个你容易找到的位置，例如桌面。</li>
+  </ol>
+
+  <p>解压完成后，你应该能看到类似下面这些文件：</p>
+  <pre>index.html
+calendar.html
+sources.html
+styles.css
+main.js
+game.js
+calendar.js
+qing-map-1820-clean.svg
+package.json
+README.md</pre>
+
+  <h2>四、启动本地服务器</h2>
+  <h3>Mac 用户</h3>
+  <ol>
+    <li>打开“终端”（Terminal）。</li>
+    <li>输入 <code>cd</code>，然后把项目文件夹拖进终端窗口，按回车。</li>
+    <li>运行下面这条命令：</li>
+  </ol>
+  <pre>python3 -m http.server 5173</pre>
+
+  <h3>Windows 用户</h3>
+  <ol>
+    <li>打开 PowerShell 或命令提示符。</li>
+    <li>进入项目文件夹所在目录。</li>
+    <li>优先尝试运行：</li>
+  </ol>
+  <pre>py -m http.server 5173</pre>
+  <p>如果 <code>py</code> 不可用，再尝试：</p>
+  <pre>python -m http.server 5173</pre>
+
+  <h2>五、在浏览器中打开游戏</h2>
+  <p>当终端显示本地服务已经启动后，在浏览器地址栏中输入：</p>
+  <pre>http://localhost:5173/</pre>
+
+  <p>如果你还想打开其他页面，可以使用：</p>
+  <ul>
+    <li><code>http://localhost:5173/calendar.html</code></li>
+    <li><code>http://localhost:5173/sources.html</code></li>
+  </ul>
+
+  <h2>六、为什么不能直接双击 index.html</h2>
+  <p>这个项目使用了模块化 JavaScript 文件。很多浏览器在 <code>file://</code> 模式下会限制脚本模块和资源加载。因此，直接双击打开 <code>index.html</code> 时，地图、脚本或页面逻辑可能无法正常工作。使用本地 HTTP 服务可以避免这些问题。</p>
+
+  <h2>七、关闭本地服务器</h2>
+  <p>如果你想停止运行，只需要回到终端窗口，然后按：</p>
+  <pre>Ctrl + C</pre>
+
+  <h2>八、常见问题排查</h2>
+
+  <h3>1. 页面能打开，但地图不显示</h3>
+  <p>请确认项目根目录中存在以下文件：</p>
+  <pre>qing-map-1820-clean.svg</pre>
+  <p>如果这个文件缺失，地图就不会正常显示。</p>
+
+  <h3>2. 终端提示找不到 python 或 python3</h3>
+  <p>说明 Python 3 尚未安装，或者没有加入系统路径。请先安装 Python 3，然后重新打开终端再试。</p>
+
+  <h3>3. 提示端口被占用</h3>
+  <p>如果终端提示 <code>Address already in use</code>，说明 5173 端口已经被其他程序占用。你可以换一个端口，例如：</p>
+  <pre>python3 -m http.server 8000</pre>
+  <p>然后改为访问：</p>
+  <pre>http://localhost:8000/</pre>
+
+  <h3>4. 页面样式错乱或脚本没反应</h3>
+  <p>请确保你是在“解压后的项目根目录”中启动服务，而不是在更上一级或更下一级目录中启动。项目必须保持文件都在同一个目录里。</p>
+
+  <h2>九、推荐分享方式</h2>
+  <p>如果你只是把项目发给别人本地运行，最方便的方式是：</p>
+  <ol>
+    <li>把整个项目文件夹打包成 ZIP</li>
+    <li>发送给对方</li>
+    <li>让对方按照本文档步骤解压并运行</li>
+  </ol>
+
+  <p>如果你希望别人无需下载文件、直接在线试玩，则建议把项目部署到 Netlify 或 GitHub Pages。</p>
+
+  <h2>十、最简步骤总结</h2>
+  <pre>1. 从 GitHub 下载 ZIP
+2. 解压到本地
+3. 打开终端进入项目目录
+4. 运行：python3 -m http.server 5173
+5. 浏览器打开：http://localhost:5173/</pre>
+
+  <p>到这里，游戏就可以在对方电脑上本地运行了。</p>
+</body>
+</html>

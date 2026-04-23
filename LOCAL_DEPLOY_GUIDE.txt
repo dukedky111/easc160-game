@@ -1,0 +1,111 @@
+EASC160 游戏项目本地部署说明
+
+本文档用于指导其他用户如何下载本项目文件，并在自己的电脑上成功运行游戏。项目为纯前端静态网页，推荐通过本地 HTTP 服务启动，而不要直接双击 index.html 打开。
+
+一、你会得到什么
+
+成功部署后，用户可以在浏览器中打开以下页面：
+- 主游戏页面：http://localhost:5173/
+- 历史时间线：http://localhost:5173/calendar.html
+- 参考文献页面：http://localhost:5173/sources.html
+
+二、准备条件
+
+请先确认你的电脑具备以下条件：
+- 一台可以正常联网的电脑（Windows 或 macOS 都可以）
+- 一个浏览器，例如 Chrome、Edge 或 Safari
+- 已安装 Python 3（推荐）
+
+如果没有安装 Python 3，请先到以下官网下载安装：
+https://www.python.org/downloads/
+
+三、下载项目文件
+
+1. 打开项目的 GitHub 仓库页面。
+2. 点击绿色的 Code 按钮。
+3. 点击 Download ZIP。
+4. 下载完成后，将 ZIP 压缩包解压到一个你容易找到的位置，例如桌面。
+
+解压完成后，你应该能看到类似下面这些文件：
+index.html
+calendar.html
+sources.html
+styles.css
+main.js
+game.js
+calendar.js
+qing-map-1820-clean.svg
+package.json
+README.md
+
+四、启动本地服务器
+
+Mac 用户：
+1. 打开“终端”（Terminal）。
+2. 输入 cd，然后把项目文件夹拖进终端窗口，按回车。
+3. 运行下面这条命令：
+python3 -m http.server 5173
+
+Windows 用户：
+1. 打开 PowerShell 或命令提示符。
+2. 进入项目文件夹所在目录。
+3. 优先尝试运行：
+py -m http.server 5173
+如果 py 不可用，再尝试：
+python -m http.server 5173
+
+五、在浏览器中打开游戏
+
+当终端显示本地服务已经启动后，在浏览器地址栏中输入：
+http://localhost:5173/
+
+如果你还想打开其他页面，可以使用：
+- http://localhost:5173/calendar.html
+- http://localhost:5173/sources.html
+
+六、为什么不能直接双击 index.html
+
+这个项目使用了模块化 JavaScript 文件。很多浏览器在 file:// 模式下会限制脚本模块和资源加载。因此，直接双击打开 index.html 时，地图、脚本或页面逻辑可能无法正常工作。使用本地 HTTP 服务可以避免这些问题。
+
+七、关闭本地服务器
+
+如果你想停止运行，只需要回到终端窗口，然后按：
+Ctrl + C
+
+八、常见问题排查
+
+1. 页面能打开，但地图不显示
+请确认项目根目录中存在以下文件：
+qing-map-1820-clean.svg
+如果这个文件缺失，地图就不会正常显示。
+
+2. 终端提示找不到 python 或 python3
+说明 Python 3 尚未安装，或者没有加入系统路径。请先安装 Python 3，然后重新打开终端再试。
+
+3. 提示端口被占用
+如果终端提示 Address already in use，说明 5173 端口已经被其他程序占用。你可以换一个端口，例如：
+python3 -m http.server 8000
+然后改为访问：
+http://localhost:8000/
+
+4. 页面样式错乱或脚本没反应
+请确保你是在“解压后的项目根目录”中启动服务，而不是在更上一级或更下一级目录中启动。项目必须保持文件都在同一个目录里。
+
+九、推荐分享方式
+
+如果你只是把项目发给别人本地运行，最方便的方式是：
+1. 把整个项目文件夹打包成 ZIP
+2. 发送给对方
+3. 让对方按照本文档步骤解压并运行
+
+如果你希望别人无需下载文件、直接在线试玩，则建议把项目部署到 Netlify 或 GitHub Pages。
+
+十、最简步骤总结
+
+1. 从 GitHub 下载 ZIP
+2. 解压到本地
+3. 打开终端进入项目目录
+4. 运行：python3 -m http.server 5173
+5. 浏览器打开：http://localhost:5173/
+
+到这里，游戏就可以在对方电脑上本地运行了。
